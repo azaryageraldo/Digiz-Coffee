@@ -173,7 +173,7 @@
                                     style="border-color: #e5e5e5;">
                                     <td class="px-6 py-4">
                                         @if ($menu->image)
-                                            <img src="{{ asset($menu->image) }}" alt="{{ $menu->name }}"
+                                            <img src="{{ Storage::url($menu->image) }}" alt="{{ $menu->name }}"
                                                 class="w-16 h-16 rounded-lg object-cover shadow-sm">
                                         @else
                                             <div class="w-16 h-16 rounded-lg flex items-center justify-center"
@@ -288,7 +288,7 @@
                                                 <!-- Image -->
                                                 @if ($menu->image)
                                                     <div class="flex justify-center">
-                                                        <img src="{{ asset($menu->image) }}"
+                                                        <img src="{{ Storage::url($menu->image) }}"
                                                             alt="{{ $menu->name }}"
                                                             class="w-64 h-64 rounded-xl object-cover shadow-lg">
                                                     </div>

@@ -64,12 +64,14 @@ class MenuController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
 
-        // Handle image upload
+        // Handle image upload using Storage
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $imageName = time() . '_' . Str::slug($validated['name']) . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('images/menus'), $imageName);
-            $validated['image'] = 'images/menus/' . $imageName;
+            
+            // Store in storage/app/public/menus
+            $path = $image->storeAs('menus', $imageName, 'public');
+            $validated['image'] = $path;
         }
 
         Menu::create($validated);
@@ -111,17 +113,19 @@ class MenuController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
 
-        // Handle image upload
+        // Handle image upload using Storage
         if ($request->hasFile('image')) {
-            // Delete old image
-            if ($menu->image && file_exists(public_path($menu->image))) {
-                unlink(public_path($menu->image));
+            // Delete old image from storage
+            if ($menu->image && Storage::disk('public')->exists($menu->image)) {
+                Storage::disk('public')->delete($menu->image);
             }
 
             $image = $request->file('image');
             $imageName = time() . '_' . Str::slug($validated['name']) . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('images/menus'), $imageName);
-            $validated['image'] = 'images/menus/' . $imageName;
+            
+            // Store in storage/app/public/menus
+            $path = $image->storeAs('menus', $imageName, 'public');
+            $validated['image'] = $path;
         }
 
         $menu->update($validated);
@@ -135,9 +139,9 @@ class MenuController extends Controller
      */
     public function destroy(Menu $menu)
     {
-        // Delete image
-        if ($menu->image && file_exists(public_path($menu->image))) {
-            unlink(public_path($menu->image));
+        // Delete image from storage
+        if ($menu->image && Storage::disk('public')->exists($menu->image)) {
+            Storage::disk('public')->delete($menu->image);
         }
 
         $menu->delete();

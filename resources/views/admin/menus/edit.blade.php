@@ -38,7 +38,7 @@
             </div>
 
             <form action="{{ route('admin.menus.update', $menu) }}" method="POST" enctype="multipart/form-data"
-                x-data="{ imagePreview: '{{ $menu->image ? asset($menu->image) : null }}' }">
+                x-data="{ imagePreview: '{{ $menu->image ? Storage::url($menu->image) : null }}' }">
                 @csrf
                 @method('PUT')
 
