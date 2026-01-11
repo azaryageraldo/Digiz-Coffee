@@ -1,0 +1,195 @@
+===============================
+WEB ORDER KAFE - SPESIFIKASI
+(web_kafe_spec.txt)
+===============================
+
+CATATAN UTAMA
+-------------
+- Sistem menggunakan PAYMENT GATEWAY
+- SETIAP PESANAN YANG BERHASIL DIBUAT = OTOMATIS LUNAS
+- Tidak ada status "belum bayar"
+- Pesanan hanya dibuat setelah pembayaran berhasil
+
+===================================================
+ROLE: ADMIN
+===================================================
+
+1. Dashboard Admin
+-----------------
+Data yang ditampilkan:
+- Total pesanan hari ini
+- Total pendapatan hari ini
+- Total transaksi lunas
+- Jumlah pesanan berdasarkan status:
+  - Diproses
+  - Selesai
+- Menu terlaris:
+  - Berdasarkan jumlah pesanan
+  - Berdasarkan total pendapatan
+- Ringkasan data:
+  - Total menu tersedia
+  - Total kategori
+  - Total meja
+- Daftar pesanan terbaru:
+  - Nama pelanggan (jika diisi)
+  - Nomor meja
+  - Total pembayaran
+  - Status pesanan
+  - Waktu pemesanan
+
+---------------------------------------------------
+
+2. Kelola Menu
+--------------
+- Tambah menu
+- Edit menu
+- Hapus menu
+- Update status menu:
+  - Tersedia
+  - Habis
+- Atur harga menu
+- Pilih kategori menu
+- Upload gambar menu
+
+---------------------------------------------------
+
+3. Kelola Kategori Menu
+----------------------
+- Tambah kategori
+- Edit kategori
+- Hapus kategori
+- Contoh kategori:
+  - Makanan
+  - Minuman
+  - Snack
+
+---------------------------------------------------
+
+4. Manajemen Pesanan
+-------------------
+- Lihat daftar pesanan masuk
+- Detail pesanan menampilkan:
+  - Nama pelanggan (opsional)
+  - Nomor telepon / email (opsional)
+  - Nomor meja
+  - Daftar menu & jumlah
+  - Total pembayaran
+  - Status pembayaran: LUNAS (otomatis)
+  - Status pesanan
+- Cetak detail pesanan untuk dapur
+- Update status pesanan:
+  - Diproses
+  - Selesai
+
+---------------------------------------------------
+
+5. Manajemen Pembayaran
+----------------------
+- Terintegrasi payment gateway (QRIS)
+- Pembayaran dilakukan sebelum pesanan dibuat
+- Setelah pembayaran sukses:
+  - Pesanan otomatis dibuat
+  - Status pembayaran otomatis: LUNAS
+- Admin dapat:
+  - Melihat detail transaksi
+  - Download / cetak nota pembayaran
+- Tidak ada fitur konfirmasi manual pembayaran
+
+---------------------------------------------------
+
+6. Kelola User / Admin
+---------------------
+- Tambah admin baru
+- Edit data admin
+- Hapus admin
+- Atur permission admin:
+  - Kelola Menu
+  - Kelola Kategori
+  - Kelola Pesanan
+  - Kelola Pembayaran
+  - Kelola Meja
+  - Akses Laporan
+
+---------------------------------------------------
+
+7. Manajemen Meja
+----------------
+- Tambah nomor meja
+- Edit nomor meja
+- Hapus meja
+- Generate barcode untuk tiap meja
+- Cetak barcode untuk ditempel di meja
+- Barcode berisi id_meja
+
+---------------------------------------------------
+
+8. Menu Laporan
+---------------
+- Laporan Transaksi
+  - Filter tanggal
+  - Total transaksi
+  - Total pendapatan
+- Laporan Pesanan
+  - Filter tanggal
+  - Pesanan per meja
+  - Pesanan per menu
+- Laporan Menu Terlaris
+  - Berdasarkan jumlah pesanan
+  - Berdasarkan pendapatan
+- Export laporan:
+  - PDF
+  - Excel (opsional)
+
+===================================================
+ROLE: PELANGGAN
+===================================================
+
+1. Akses Meja
+-------------
+- Pelanggan scan barcode meja
+- Sistem otomatis membaca nomor meja
+
+---------------------------------------------------
+
+2. Pesan Menu
+-------------
+- Tampilkan hanya menu dengan status TERSEDIA
+- Filter menu berdasarkan kategori
+- Tambah menu ke keranjang
+- Tambah / kurangi jumlah menu
+- Menu dengan status HABIS tidak bisa dipesan
+
+---------------------------------------------------
+
+3. Pembayaran
+-------------
+- Checkout menampilkan:
+  - Daftar menu
+  - Jumlah pesanan
+  - Total harga
+- Pembayaran dilakukan melalui payment gateway (QRIS)
+- Sistem menampilkan barcode QRIS
+- Pelanggan dapat:
+  - Download barcode pembayaran
+  - Cetak barcode pembayaran
+
+---------------------------------------------------
+
+4. Pesanan & Nota
+----------------
+- Setelah pembayaran berhasil:
+  - Pesanan otomatis dibuat
+  - Status pembayaran: LUNAS
+- Nota / kwitansi digital tersedia
+- Pelanggan dapat:
+  - Download nota
+  - Cetak nota
+
+---------------------------------------------------
+
+5. Pesanan Diproses
+------------------
+- Admin menerima pesanan secara real-time
+- Dapur memproses pesanan
+- Pesanan diantar ke meja pelanggan
+

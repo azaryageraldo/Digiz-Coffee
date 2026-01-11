@@ -1,0 +1,31 @@
+DIGIZ COFFEE & EATERY
+COLOR PALETTE (WAJIB)
+
+Primary Color (Coklat Kopi Tua)
+Hex : #3B2F2F
+Usage : Navbar, Footer, Heading Utama
+
+Accent Color (Oranye Kopi)
+Hex : #F4A024
+Usage : Button Utama, Hover, Highlight, Icon Penting
+
+Background Color (Putih Hangat)
+Hex : #FAF8F5
+Usage : Background Utama Website
+
+Text Color (Hitam Soft)
+Hex : #1E1E1E
+Usage : Text Konten, Deskripsi, Paragraf
+
+Success / Status Available (Hijau Daun)
+Hex : #4CAF50
+Usage : Status Tersedia, Sukses, Aktif
+
+---------------------------------
+REKOMENDASI PENGGUNAAN:
+- Jangan menambah warna lain
+- Gunakan accent color hanya untuk elemen penting
+- Background tetap terang agar nyaman dibaca
+---------------------------------
+
+Digiz Coffee House - Web Standard Color
