@@ -20,7 +20,10 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'password',
+        'role',
+        'permissions',
     ];
 
     /**
@@ -43,6 +46,41 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'permissions' => 'array',
         ];
+    }
+
+    /**
+     * Check if user has a specific permission
+     */
+    public function hasPermission(string $permission): bool
+    {
+        if (!$this->permissions) {
+            return false;
+        }
+        
+        return isset($this->permissions[$permission]) && $this->permissions[$permission] === true;
+    }
+
+    /**
+     * Grant a permission to the user
+     */
+    public function grantPermission(string $permission): void
+    {
+        $permissions = $this->permissions ?? [];
+        $permissions[$permission] = true;
+        $this->permissions = $permissions;
+        $this->save();
+    }
+
+    /**
+     * Revoke a permission from the user
+     */
+    public function revokePermission(string $permission): void
+    {
+        $permissions = $this->permissions ?? [];
+        $permissions[$permission] = false;
+        $this->permissions = $permissions;
+        $this->save();
     }
 }

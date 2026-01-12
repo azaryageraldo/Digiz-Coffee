@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             MenuSeeder::class,
             TableSeeder::class,
+            // OrderSeeder::class, 
         ]);
     }
 }

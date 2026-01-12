@@ -72,106 +72,135 @@
                         class="font-semibold text-sm {{ request()->routeIs('dashboard') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Dashboard</span>
                 </a>
 
-                <!-- Menu -->
-                <a href="{{ route('admin.menus.index') }}"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.menus.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
-                    style="{{ request()->routeIs('admin.menus.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5 {{ request()->routeIs('admin.menus.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
-                            </path>
-                        </svg>
-                    </div>
-                    <span
-                        class="font-semibold text-sm {{ request()->routeIs('admin.menus.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Menu</span>
-                </a>
+                @if (auth()->user()->hasPermission('manage_menus'))
+                    <!-- Menu -->
+                    <a href="{{ route('admin.menus.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.menus.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.menus.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.menus.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.menus.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Menu</span>
+                    </a>
+                @endif
 
-                <!-- Kategori -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
-                            </path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">Kategori</span>
-                </a>
+                @if (auth()->user()->hasPermission('manage_categories'))
+                    <!-- Kategori -->
+                    <a href="{{ route('admin.categories.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.categories.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.categories.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.categories.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.categories.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Kategori</span>
+                    </a>
+                @endif
 
-                <!-- Pesanan -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
-                            </path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">Pesanan</span>
-                    <span class="ml-auto px-2 py-0.5 text-xs font-bold rounded-full"
-                        style="background-color: var(--color-accent); color: white;">3</span>
-                </a>
+                @if (auth()->user()->hasPermission('manage_orders'))
+                    <!-- Pesanan -->
+                    <a href="{{ route('admin.orders.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.orders.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.orders.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.orders.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.orders.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Pesanan</span>
+                    </a>
+                @endif
 
-                <!-- Pembayaran -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z">
-                            </path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">Pembayaran</span>
-                </a>
+                @if (auth()->user()->hasPermission('manage_payments'))
+                    <!-- Pembayaran -->
+                    <a href="{{ route('admin.payments.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.payments.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.payments.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.payments.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.payments.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Pembayaran</span>
+                    </a>
+                @endif
 
-                <!-- Meja -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
-                            </path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">Meja</span>
-                </a>
+                @if (auth()->user()->hasPermission('manage_tables'))
+                    <!-- Meja -->
+                    <a href="{{ route('admin.tables.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.tables.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.tables.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.tables.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.tables.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Meja</span>
+                    </a>
+                @endif
+
+                @if (auth()->user()->hasPermission('access_reports'))
+                    <!-- Laporan -->
+                    <a href="{{ route('admin.reports.transaction') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.reports.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.reports.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.reports.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 00-2-2m0 0h2a2 2 0 012 2v6a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.reports.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Laporan</span>
+                    </a>
+                @endif
 
                 <!-- Divider -->
                 <div class="my-3 border-t border-white/10"></div>
 
-                <!-- User & Admin -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                            </path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">User & Admin</span>
-                </a>
-
-                <!-- Settings -->
-                <a href="#"
-                    class="group flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200">
-                    <div class="w-5 h-5 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                            </path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <span class="font-semibold text-sm">Pengaturan</span>
-                </a>
+                @if (auth()->user()->role === 'admin')
+                    <!-- Kelola User -->
+                    <a href="{{ route('admin.users.index') }}"
+                        class="group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.users.*') ? 'shadow-lg' : 'hover:bg-white/5' }}"
+                        style="{{ request()->routeIs('admin.users.*') ? 'background: linear-gradient(135deg, var(--color-accent) 0%, #d68a1a 100%);' : '' }}">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <svg class="w-5 h-5 {{ request()->routeIs('admin.users.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span
+                            class="font-semibold text-sm {{ request()->routeIs('admin.users.*') ? 'text-white' : 'text-white/70 group-hover:text-white' }}">Kelola
+                            User</span>
+                    </a>
+                @endif
             </nav>
 
             <!-- User Info -->

@@ -15,19 +15,49 @@ class CategorySeeder extends Seeder
     {
         $categories = [
             [
-                'name' => 'Makanan',
-                'slug' => 'makanan',
-                'description' => 'Menu makanan utama dan pendamping',
+                'name' => 'Traditional Drink',
+                'slug' => 'traditional-drink',
+                'description' => 'Minuman tradisional yg menyegarkan',
             ],
             [
-                'name' => 'Minuman',
-                'slug' => 'minuman',
-                'description' => 'Berbagai pilihan minuman segar',
+                'name' => 'Kopi Susu',
+                'slug' => 'kopi-susu',
+                'description' => 'Berbagai pilihan minuman susu kopi',
             ],
             [
                 'name' => 'Snack',
                 'slug' => 'snack',
                 'description' => 'Camilan dan makanan ringan',
+            ],
+            [
+                'name' => 'Signature Moctail Coffee',
+                'slug' => 'signature-moctail-coffee',
+                'description' => 'Kopi mocktail signature spesial',
+            ],
+            [
+                'name' => 'Espresso Bassed',
+                'slug' => 'espresso-bassed',
+                'description' => 'Kopi berbasis espresso premium',
+            ],
+            [
+                'name' => 'Main Course',
+                'slug' => 'main-course',
+                'description' => 'Menu makanan utama',
+            ],
+            [
+                'name' => 'Signature Ice Cream',
+                'slug' => 'signature-ice-cream',
+                'description' => 'Es krim signature spesial',
+            ],
+            [
+                'name' => 'Nasi Goreng',
+                'slug' => 'nasi-goreng',
+                'description' => 'Berbagai varian nasi goreng',
+            ],
+            [
+                'name' => 'Milk Bassed',
+                'slug' => 'milk-bassed',
+                'description' => 'Minuman berbasis susu',
             ],
         ];
 
