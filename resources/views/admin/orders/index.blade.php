@@ -287,8 +287,8 @@
 
                                             <!-- Print Button -->
                                             <a href="{{ route('admin.orders.print', $order) }}" target="_blank"
-                                                class="p-2 rounded-lg transition-colors hover:bg-gray-50"
-                                                style="color: var(--color-text);" title="Cetak">
+                                                class="p-2 rounded-lg transition-colors hover:bg-green-50"
+                                                style="color: var(--color-success);" title="Cetak untuk Dapur">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                     viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"

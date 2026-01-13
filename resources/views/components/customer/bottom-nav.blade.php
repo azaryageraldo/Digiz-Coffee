@@ -70,11 +70,11 @@
                     </div>
 
                     <!-- Cart Count Badge -->
-                    <div x-show="cartCount > 0" x-transition:enter="transition ease-out duration-300"
+                    <div x-show="$root.cartCount > 0" x-transition:enter="transition ease-out duration-300"
                         x-transition:enter-start="transform scale-0" x-transition:enter-end="transform scale-100"
-                        class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-lg animate-pulse"
+                        class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-lg"
                         style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
-                        <span x-text="cartCount > 99 ? '99+' : cartCount"></span>
+                        <span x-text="$root.cartCount > 99 ? '99+' : $root.cartCount"></span>
                     </div>
                 </div>
 

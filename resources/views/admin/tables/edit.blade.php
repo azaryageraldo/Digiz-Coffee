@@ -84,8 +84,7 @@
                         </option>
                         <option value="terisi" {{ old('status', $table->status) == 'terisi' ? 'selected' : '' }}>Terisi
                         </option>
-                        <option value="reserved" {{ old('status', $table->status) == 'reserved' ? 'selected' : '' }}>
-                            Reserved</option>
+                        
                     </select>
                     @error('status')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>

@@ -12,251 +12,282 @@
             box-sizing: border-box;
         }
 
+        @page {
+            size: A5;
+            margin: 0;
+        }
+
         body {
             font-family: 'Arial', sans-serif;
-            padding: 20px;
-            max-width: 800px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #000;
+            background: white;
+        }
+
+        .receipt {
+            width: 148mm;
+            min-height: 210mm;
+            max-height: 210mm;
             margin: 0 auto;
-            background-color: #fff;
+            padding: 15mm;
+            background: white;
         }
 
-        .receipt-container {
-            border: 2px solid #3B2F2F;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
+        /* Header */
         .header {
             text-align: center;
-            border-bottom: 3px solid #F4A024;
-            padding-bottom: 20px;
-            margin-bottom: 25px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .header h1 {
-            font-size: 32px;
-            color: #3B2F2F;
-            margin-bottom: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 3px;
         }
 
-        .header p {
-            font-size: 14px;
+        .header .subtitle {
+            font-size: 10px;
             color: #666;
         }
 
-        .transaction-info {
-            background-color: #FAF8F5;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        /* Info Section */
+        .info-section {
+            margin-bottom: 12px;
+            font-size: 11px;
         }
 
-        .transaction-info .row {
+        .info-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 14px;
+            margin-bottom: 4px;
         }
 
-        .transaction-info .row strong {
-            color: #3B2F2F;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 5px 15px;
-            background-color: #4CAF50;
-            color: white;
-            border-radius: 20px;
-            font-size: 12px;
+        .info-label {
             font-weight: bold;
         }
 
-        .items-section {
-            margin: 25px 0;
+        /* Table Number */
+        .table-number {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            padding: 12px;
+            border: 3px solid #000;
+            margin: 12px 0;
         }
 
-        .items-section h3 {
-            color: #3B2F2F;
-            margin-bottom: 15px;
-            font-size: 18px;
-        }
-
+        /* Items Table */
         .items-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin: 12px 0;
+            font-size: 11px;
         }
 
         .items-table thead {
-            background-color: #3B2F2F;
-            color: white;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
         }
 
         .items-table th {
-            padding: 12px;
+            padding: 6px 4px;
             text-align: left;
-            font-size: 14px;
+            font-weight: bold;
         }
 
         .items-table td {
-            padding: 12px;
-            border-bottom: 1px solid #e5e5e5;
-            font-size: 14px;
+            padding: 6px 4px;
+            border-bottom: 1px dashed #ccc;
         }
 
-        .items-table tbody tr:hover {
-            background-color: #FAF8F5;
+        .items-table .item-name {
+            font-weight: bold;
         }
 
-        .summary-section {
-            background-color: #FAF8F5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
+        .items-table .item-notes {
+            font-size: 10px;
+            font-style: italic;
+            color: #666;
+            padding-left: 15px;
+        }
+
+        /* Summary */
+        .summary {
+            border-top: 2px solid #000;
+            padding-top: 8px;
+            margin-top: 12px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 15px;
+            margin-bottom: 5px;
+            font-size: 11px;
         }
 
         .summary-row.total {
-            border-top: 2px solid #3B2F2F;
-            padding-top: 15px;
-            margin-top: 15px;
-            font-size: 20px;
+            font-size: 16px;
             font-weight: bold;
-            color: #F4A024;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 2px dashed #000;
         }
 
-        .payment-method {
+        /* Payment Info */
+        .payment-info {
             text-align: center;
-            margin: 25px 0;
-            padding: 15px;
-            background-color: #fff3e0;
-            border-radius: 8px;
+            margin: 12px 0;
+            padding: 8px;
+            border: 1px solid #000;
+            font-size: 11px;
         }
 
-        .payment-method p {
+        .payment-info .method {
             font-size: 14px;
-            color: #666;
-            margin-bottom: 5px;
+            font-weight: bold;
+            margin: 4px 0;
         }
 
-        .payment-method strong {
-            font-size: 18px;
-            color: #e65100;
+        .payment-info .status {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #000;
+            color: white;
+            font-weight: bold;
+            margin-top: 4px;
         }
 
+        /* Footer */
         .footer {
             text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px dashed #3B2F2F;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px dashed #000;
+            font-size: 10px;
         }
 
-        .footer h2 {
-            color: #F4A024;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .footer p {
-            font-size: 13px;
-            color: #666;
+        .footer .thank-you {
+            font-size: 14px;
+            font-weight: bold;
             margin-bottom: 5px;
+        }
+
+        /* Print Buttons */
+        .print-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            margin: 0 5px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 2px solid #000;
+            background: white;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
         }
 
         @media print {
             body {
+                margin: 0;
                 padding: 0;
+            }
+
+            .receipt {
+                width: 148mm;
+                height: 210mm;
+                margin: 0;
+                padding: 15mm;
             }
 
             .no-print {
-                display: none;
-            }
-
-            .receipt-container {
-                border: none;
-                padding: 0;
+                display: none !important;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="receipt-container">
+    <div class="receipt">
+        <!-- Header -->
         <div class="header">
             <h1>DIGIZ COFFEE & EATERY</h1>
-            <p>Nota Pembayaran</p>
+            <div class="subtitle">Nota Pembayaran</div>
         </div>
 
-        <div class="transaction-info">
-            <div class="row">
-                <span><strong>ID Transaksi:</strong></span>
+        <!-- Transaction Info -->
+        <div class="info-section">
+            <div class="info-row">
+                <span class="info-label">No. Transaksi:</span>
                 <span>{{ $payment->transaction_id ?? '#' . $payment->id }}</span>
             </div>
-            <div class="row">
-                <span><strong>ID Pesanan:</strong></span>
+            <div class="info-row">
+                <span class="info-label">No. Pesanan:</span>
                 <span>#{{ $payment->order->id }}</span>
             </div>
-            <div class="row">
-                <span><strong>Nomor Meja:</strong></span>
-                <span><strong style="color: #F4A024;">Meja {{ $payment->order->table->table_number }}</strong></span>
-            </div>
-            <div class="row">
-                <span><strong>Tanggal & Waktu:</strong></span>
-                <span>{{ $payment->paid_at->format('d F Y, H:i') }} WIB</span>
+            <div class="info-row">
+                <span class="info-label">Tanggal:</span>
+                <span>{{ $payment->paid_at->format('d/m/Y H:i') }} WIB</span>
             </div>
             @if ($payment->order->customer_name)
-                <div class="row">
-                    <span><strong>Pelanggan:</strong></span>
+                <div class="info-row">
+                    <span class="info-label">Pelanggan:</span>
                     <span>{{ $payment->order->customer_name }}</span>
                 </div>
             @endif
-            <div class="row">
-                <span><strong>Status Pembayaran:</strong></span>
-                <span class="status-badge">LUNAS</span>
-            </div>
         </div>
 
-        <div class="items-section">
-            <h3>Detail Pesanan</h3>
-            <table class="items-table">
-                <thead>
+        <!-- Table Number -->
+        <div class="table-number">
+            MEJA {{ $payment->order->table->table_number }}
+        </div>
+
+        <!-- Items Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 50%;">Item</th>
+                    <th style="width: 10%; text-align: center;">Qty</th>
+                    <th style="width: 20%; text-align: right;">Harga</th>
+                    <th style="width: 20%; text-align: right;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($payment->order->orderItems as $item)
                     <tr>
-                        <th style="width: 50%;">Item</th>
-                        <th style="width: 15%; text-align: center;">Qty</th>
-                        <th style="width: 20%; text-align: right;">Harga</th>
-                        <th style="width: 25%; text-align: right;">Subtotal</th>
+                        <td class="item-name">{{ $item->menu->name }}</td>
+                        <td style="text-align: center;">{{ $item->quantity }}</td>
+                        <td style="text-align: right;">{{ number_format($item->price, 0, ',', '.') }}</td>
+                        <td style="text-align: right;">
+                            <strong>{{ number_format($item->subtotal, 0, ',', '.') }}</strong>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    @foreach ($payment->order->orderItems as $item)
+                    @if ($item->notes)
                         <tr>
-                            <td><strong>{{ $item->menu->name }}</strong></td>
-                            <td style="text-align: center;">{{ $item->quantity }}</td>
-                            <td style="text-align: right;">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
-                            <td style="text-align: right;"><strong>Rp
-                                    {{ number_format($item->subtotal, 0, ',', '.') }}</strong></td>
+                            <td colspan="4" class="item-notes">
+                                Catatan: {{ $item->notes }}
+                            </td>
                         </tr>
-                        @if ($item->notes)
-                            <tr>
-                                <td colspan="4"
-                                    style="padding-left: 30px; font-size: 12px; font-style: italic; color: #666;">
-                                    Catatan: {{ $item->notes }}
-                                </td>
-                            </tr>
-                        @endif
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                    @endif
+                @endforeach
+            </tbody>
+        </table>
 
-        <div class="summary-section">
+        <!-- Summary -->
+        <div class="summary">
             <div class="summary-row">
                 <span>Subtotal:</span>
                 <span>Rp {{ number_format($payment->order->subtotal, 0, ',', '.') }}</span>
@@ -268,35 +299,33 @@
                 </div>
             @endif
             <div class="summary-row total">
-                <span>TOTAL DIBAYAR:</span>
+                <span>TOTAL:</span>
                 <span>Rp {{ number_format($payment->amount, 0, ',', '.') }}</span>
             </div>
         </div>
 
-        <div class="payment-method">
-            <p>Metode Pembayaran</p>
-            <strong>{{ strtoupper($payment->payment_method) }}</strong>
+        <!-- Payment Info -->
+        <div class="payment-info">
+            <div>Metode Pembayaran</div>
+            <div class="method">{{ strtoupper($payment->payment_method) }}</div>
             @if ($payment->transaction_id)
-                <p style="margin-top: 10px; font-size: 12px;">Ref: {{ $payment->transaction_id }}</p>
+                <div style="font-size: 9px; margin-top: 4px;">Ref: {{ $payment->transaction_id }}</div>
             @endif
+            <div class="status">LUNAS</div>
         </div>
 
+        <!-- Footer -->
         <div class="footer">
-            <h2>Terima Kasih!</h2>
-            <p>Kami senang melayani Anda</p>
-            <p style="margin-top: 15px; font-size: 11px;">Dicetak pada: {{ now()->format('d/m/Y H:i:s') }} WIB</p>
+            <div class="thank-you">Terima Kasih!</div>
+            <div>Selamat menikmati pesanan Anda</div>
+            <div style="margin-top: 8px;">Dicetak: {{ now()->format('d/m/Y H:i') }}</div>
         </div>
     </div>
 
-    <div class="no-print" style="text-align: center; margin-top: 30px;">
-        <button onclick="window.print()"
-            style="padding: 12px 40px; font-size: 16px; cursor: pointer; background-color: #F4A024; color: white; border: none; border-radius: 8px; font-weight: bold; margin-right: 10px;">
-            Cetak Nota
-        </button>
-        <button onclick="window.close()"
-            style="padding: 12px 40px; font-size: 16px; cursor: pointer; background-color: #ccc; color: #000; border: none; border-radius: 8px; font-weight: bold;">
-            Tutup
-        </button>
+    <!-- Print Buttons -->
+    <div class="print-buttons no-print">
+        <button onclick="window.print()" class="btn btn-primary">Cetak Nota</button>
+        <button onclick="window.close()" class="btn">Tutup</button>
     </div>
 </body>
 

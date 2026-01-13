@@ -1,4 +1,4 @@
-<x-customer-layout title="Keranjang">
+<x-customer-layout title="Keranjang" active="cart">
     <div x-data="cartPage()" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Header -->
         <div class="mb-8">
@@ -190,7 +190,7 @@
                 },
 
                 checkout() {
-                    window.location.href = "{{ route('customer.checkout') }}";
+                    window.location.href = "{{ route('customer.checkout.index') }}";
                 },
 
                 // We can use the parent's formatPrice if available, but to be safe and avoid scope issues:

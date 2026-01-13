@@ -193,3 +193,6 @@ ROLE: PELANGGAN
 - Dapur memproses pesanan
 - Pesanan diantar ke meja pelanggan
 
+
+
+testing payment gateway: ssh -R 80:localhost:8000 serveo.net

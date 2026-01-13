@@ -46,7 +46,7 @@
             <!-- Right Side: Table Number & Cart -->
             <div class="flex items-center gap-3 flex-shrink-0">
                 <!-- Table Number Badge (Desktop) -->
-                @if ($tableNumber)
+                @if (session('table_number'))
                     <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl backdrop-blur-sm transition-all duration-300 hover:scale-105"
                         style="background: linear-gradient(135deg, rgba(244, 160, 36, 0.2) 0%, rgba(244, 160, 36, 0.1) 100%); border: 2px solid var(--color-accent);">
                         <svg class="w-5 h-5" style="color: var(--color-accent);" fill="none" stroke="currentColor"
@@ -56,7 +56,7 @@
                             </path>
                         </svg>
                         <span class="text-sm font-bold" style="color: var(--color-accent);">Meja
-                            {{ $tableNumber }}</span>
+                            {{ session('table_number') }}</span>
                     </div>
                 @endif
 
@@ -64,7 +64,7 @@
         </div>
 
         <!-- Mobile Table Number (shown on mobile only) -->
-        @if ($tableNumber)
+        @if (session('table_number'))
             <div class="md:hidden pb-3">
                 <div class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg backdrop-blur-sm"
                     style="background: linear-gradient(135deg, rgba(244, 160, 36, 0.15) 0%, rgba(244, 160, 36, 0.05) 100%); border: 1px solid rgba(244, 160, 36, 0.3);">
@@ -75,7 +75,7 @@
                         </path>
                     </svg>
                     <span class="text-sm font-semibold" style="color: var(--color-accent);">Meja
-                        {{ $tableNumber }}</span>
+                        {{ session('table_number') }}</span>
                 </div>
             </div>
         @endif

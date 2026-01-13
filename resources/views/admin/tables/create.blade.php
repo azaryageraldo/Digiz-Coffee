@@ -71,7 +71,7 @@
                         onfocus="this.style.borderColor='var(--color-accent)'"
                         onblur="this.style.borderColor='#e5e5e5'">
                         <option value="kosong" {{ old('status') == 'kosong' ? 'selected' : '' }}>Kosong</option>
-                        <option value="reserved" {{ old('status') == 'reserved' ? 'selected' : '' }}>Reserved</option>
+                        
                     </select>
                     @error('status')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>

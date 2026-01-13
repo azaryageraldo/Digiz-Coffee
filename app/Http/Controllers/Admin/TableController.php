@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Table;
 use Illuminate\Http\Request;
-use Picqer\Barcode\BarcodeGeneratorSVG;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TableController extends Controller
 {
@@ -112,29 +112,56 @@ class TableController extends Controller
     }
 
     /**
-     * Print barcode for a specific table.
+     * Toggle table status between kosong and terisi.
      */
-    public function printBarcode(Table $table)
+    public function toggleStatus(Table $table)
     {
-        $generator = new BarcodeGeneratorSVG();
-        $barcodeSvg = $generator->getBarcode($table->barcode, $generator::TYPE_CODE_128);
+        // Toggle between kosong and terisi only
+        $newStatus = $table->status === 'kosong' ? 'terisi' : 'kosong';
+        
+        $table->update(['status' => $newStatus]);
 
-        return view('admin.tables.print-barcode', compact('table', 'barcodeSvg'));
+        $statusText = $newStatus === 'kosong' ? 'Kosong' : 'Terisi';
+        
+        return redirect()->route('admin.tables.index')
+            ->with('success', "Status meja {$table->table_number} berhasil diubah menjadi {$statusText}!");
     }
 
     /**
-     * Print all table barcodes.
+     * Print QR Code for a specific table.
+     */
+    public function printBarcode(Table $table)
+    {
+        // Generate QR Code URL
+        $qrCodeUrl = route('table.access', ['barcode' => $table->barcode]);
+        
+        // Generate QR Code SVG
+        $qrCodeSvg = QrCode::size(300)
+            ->style('round')
+            ->eye('circle')
+            ->margin(2)
+            ->generate($qrCodeUrl);
+
+        return view('admin.tables.print-barcode', compact('table', 'qrCodeSvg', 'qrCodeUrl'));
+    }
+
+    /**
+     * Print all table QR Codes.
      */
     public function printAllBarcodes()
     {
         $tables = Table::orderBy('table_number')->get();
-        $generator = new BarcodeGeneratorSVG();
 
-        $barcodes = [];
+        $qrCodes = [];
         foreach ($tables as $table) {
-            $barcodes[$table->id] = $generator->getBarcode($table->barcode, $generator::TYPE_CODE_128);
+            $qrCodeUrl = route('table.access', ['barcode' => $table->barcode]);
+            $qrCodes[$table->id] = QrCode::size(200)
+                ->style('round')
+                ->eye('circle')
+                ->margin(1)
+                ->generate($qrCodeUrl);
         }
 
-        return view('admin.tables.print-all-barcodes', compact('tables', 'barcodes'));
+        return view('admin.tables.print-all-barcodes', compact('tables', 'qrCodes'));
     }
 }
